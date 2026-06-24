@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Clone - Fully Responsive Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #2f3336; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-black text-white antialiased font-sans min-h-screen flex flex-col justify-between">
+
+    <div id="landing-page" class="flex flex-col md:flex-row flex-grow w-full">
+        <div class="flex items-center justify-start p-6 md:p-20 lg:p-32 md:w-1/2">
+            <div class="w-10 h-10 md:w-full md:max-w-[320px] md:h-auto">
+                <svg viewBox="0 0 24 24" class="w-full h-full fill-current text-white">
+                    <path d="M21.742 21.75l-7.563-11.179 7.056-8.321h-2.456l-5.691 6.714-4.54-6.714H2.359l7.29 10.776L2.25 21.75h2.456l6.035-7.118 4.818 7.118h6.191-.008zM7.739 3.818L18.81 20.182h-2.447L5.29 3.818h2.447z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <div class="flex flex-col justify-center px-6 py-4 md:w-1/2 max-w-[500px]">
+            <h1 class="text-3xl md:text-6xl font-extrabold tracking-tight my-8 md:my-12">Happening now</h1>
+            <h2 class="text-xl md:text-2xl font-bold mb-6 md:mb-8">Join today.</h2>
+
+            <div class="flex flex-col max-w-[300px] w-full">
+                <button onclick="showAuthModal('Sign Up')" class="bg-white text-black font-bold py-2 px-4 rounded-full text-xs md:text-sm hover:bg-slate-200 transition mb-3">Sign up with Google</button>
+                <button onclick="showAuthModal('Sign Up')" class="bg-white text-black font-bold py-2 px-4 rounded-full text-xs md:text-sm hover:bg-slate-200 transition mb-2">Sign up with Apple</button>
+                <div class="flex items-center my-2">
+                    <div class="flex-1 border-t border-zinc-700"></div>
+                    <span class="px-3 text-xs text-zinc-500">or</span>
+                    <div class="flex-1 border-t border-zinc-700"></div>
+                </div>
+                <button onclick="showAuthModal('Create Account')" class="bg-sky-500 text-white font-bold py-2 px-4 rounded-full text-xs md:text-sm hover:bg-sky-600 transition mb-2">Create account</button>
+                <h3 class="text-sm md:text-base font-bold mt-6 mb-3">Already have an account?</h3>
+                <button onclick="showAuthModal('Sign In')" class="bg-transparent text-sky-500 border border-zinc-700 font-bold py-2 px-4 rounded-full text-xs md:text-sm hover:bg-zinc-900/50 transition">Sign in</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="home-page" class="hidden flex w-full max-w-[1250px] mx-auto px-2 sm:px-4 flex-grow relative">
+        
+        <aside class="w-16 xl:w-64 h-screen sticky top-0 flex flex-col justify-between py-2 md:py-4 border-r border-zinc-800 flex-shrink-0">
+            <div class="space-y-1 md:space-y-2">
+                <div class="p-2 md:p-3 w-fit hover:bg-zinc-900 rounded-full cursor-pointer transition mx-auto xl:mx-0">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6 md:w-7 md:h-7 fill-current"><path d="M21.742 21.75l-7.563-11.179 7.056-8.321h-2.456l-5.691 6.714-4.54-6.714H2.359l7.29 10.776L2.25 21.75h2.456l6.035-7.118 4.818 7.118h6.191-.008zM7.739 3.818L18.81 20.182h-2.447L5.29 3.818h2.447z"></path></svg>
+                </div>
+                <nav class="space-y-1 flex flex-col items-center xl:items-start">
+                    <a href="#" onclick="switchTab('home')" class="flex items-center gap-4 p-3 text-lg hover:bg-zinc-900 rounded-full w-fit xl:w-full transition">
+                        <span>🏠</span> <span class="hidden xl:inline font-medium">Home</span>
+                    </a>
+                    <a href="#" onclick="switchTab('explore')" class="flex items-center gap-4 p-3 text-lg bg-zinc-900 rounded-full w-fit xl:w-full transition">
+                        <span>🔍</span> <span class="hidden xl:inline font-bold">Explore</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 p-3 text-lg hover:bg-zinc-900 rounded-full w-fit xl:w-full transition">
+                        <span>🔔</span> <span class="hidden xl:inline font-medium">Notifications</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 p-3 text-lg hover:bg-zinc-900 rounded-full w-fit xl:w-full transition">
+                        <span>💬</span> <span class="hidden xl:inline font-medium">Messages</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-4 p-3 text-lg hover:bg-zinc-900 rounded-full w-fit xl:w-full transition">
+                        <span>👤</span> <span class="hidden xl:inline font-medium">Profile</span>
+                    </a>
+                </nav>
+                <button onclick="focusPostInput()" class="w-10 h-10 xl:w-full xl:h-auto bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 xl:py-3 rounded-full transition flex items-center justify-center mt-4 mx-auto xl:mx-0">
+                    <span class="xl:hidden">✍️</span> <span class="hidden xl:inline text-sm">Post</span>
+                </button>
+            </div>
+            
+            <div onclick="logout()" class="flex items-center justify-between p-2 hover:bg-red-950/40 border border-transparent hover:border-red-900 rounded-full cursor-pointer transition mx-auto xl:mx-0 xl:w-full">
+                <div class="flex items-center gap-3">
+                    <div id="avatar-icon" class="w-8 h-8 md:w-10 md:h-10 bg-zinc-600 rounded-full flex items-center justify-center font-bold text-white text-xs md:text-sm">U</div>
+                    <div class="hidden xl:block text-left">
+                        <p id="user-display" class="font-bold text-xs md:text-sm leading-tight text-white"></p>
+                        <p class="text-zinc-500 text-[10px]">Click to log out</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-grow max-w-full sm:max-w-[600px] border-r border-zinc-800 min-h-screen">
+            <div class="sticky top-0 bg-black/80 backdrop-blur-md z-10 border-b border-zinc-800 p-3 md:p-4">
+                <div class="flex items-center gap-3 w-full">
+                    <div class="flex-grow relative">
+                        <span class="absolute left-4 top-2.5 text-zinc-500 text-xs">🔍</span>
+                        <input type="text" value="web development" class="w-full bg-zinc-900 text-xs md:text-sm py-2 pl-10 pr-4 rounded-full outline-none focus:bg-black border border-transparent focus:border-sky-500 transition">
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-b border-zinc-800 p-3 md:p-4 flex gap-3">
+                <div id="creator-avatar" class="w-8 h-8 md:w-10 md:h-10 bg-zinc-700 rounded-full flex items-center justify-center font-bold text-xs md:text-sm flex-shrink-0">U</div>
+                <div class="flex-grow">
+                    <textarea id="post-text-input" placeholder="What is happening?!" class="w-full bg-transparent text-white text-base md:text-lg outline-none resize-none h-16 md:h-20 placeholder-zinc-500"></textarea>
+                    <div class="flex justify-between items-center mt-1 border-t border-zinc-800 pt-2">
+                        <div class="text-sky-500 text-xs md:text-sm space-x-2"><span>🖼️</span> <span>📊</span> <span>😀</span></div>
+                        <button onclick="submitNewCustomPost()" class="bg-sky-500 text-white font-bold py-1 px-3 md:py-1.5 md:px-4 rounded-full text-xs md:text-sm hover:bg-sky-600 transition">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="timeline-posts-feed" class="divide-y divide-zinc-800">
+                </div>
+        </main>
+
+        <aside class="hidden lg:block w-72 xl:w-80 h-screen sticky top-0 py-2 pl-4 xl:pl-6 space-y-4 flex-shrink-0">
+            <div class="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-4">
+                <h2 class="text-lg font-extrabold mb-2">What's Happening</h2>
+                <div class="space-y-4 pt-2">
+                    <div class="group cursor-pointer">
+                        <p class="text-[11px] text-zinc-500">Technology · Trending</p>
+                        <h4 class="text-xs md:text-sm font-bold text-zinc-200 group-hover:underline">#WebDevelopment</h4>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">42.5K Posts</p>
+                    </div>
+                    <div class="group cursor-pointer">
+                        <p class="text-[11px] text-zinc-500">Open Source · Trending</p>
+                        <h4 class="text-xs md:text-sm font-bold text-zinc-200 group-hover:underline">#TailwindCSS</h4>
+                        <p class="text-[11px] text-zinc-500 mt-0.5">18.9K Posts</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="auth-modal" class="hidden fixed inset-0 bg-zinc-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-black border border-zinc-800 w-full max-w-[420px] rounded-2xl p-6 md:p-8 relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 left-4 text-white text-base">✕</button>
+            <h2 id="modal-title" class="text-xl md:text-2xl font-bold mb-6 text-center">Sign in to X</h2>
+            
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <input type="email" required id="auth-email" placeholder="Email address" class="w-full bg-black border border-zinc-700 p-2.5 rounded focus:border-sky-500 outline-none text-xs md:text-sm text-white">
+                <input type="password" required id="auth-password" onkeyup="validatePasswordRequirements()" placeholder="Password" class="w-full bg-black border border-zinc-700 p-2.5 rounded focus:border-sky-500 outline-none text-xs md:text-sm text-white">
+
+                <div class="bg-zinc-900/60 p-3 rounded-xl space-y-1 text-[11px] md:text-xs">
+                    <div id="req-length" class="text-red-400 flex items-center gap-1">❌ Minimum 8 characters</div>
+                    <div id="req-special" class="text-red-400 flex items-center gap-1">❌ At least 1 special character (@, #, $, !, etc.)</div>
+                </div>
+
+                <button id="submit-btn" type="submit" disabled class="w-full bg-zinc-600 text-zinc-400 font-bold py-2 rounded-full text-xs md:text-sm cursor-not-allowed transition">
+                    Continue
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer id="main-footer" class="flex flex-wrap justify-center gap-x-4 gap-y-1 py-4 text-[11px] text-zinc-500 border-t border-zinc-900 px-4">
+        <span>About</span> <span>Help Center</span> <span>Terms</span> <span>Privacy</span> <span>© 2026 X Corp.</span>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) { showHomePage(savedUser); }
+            renderTimelineFeed();
+        };
+
+        function showAuthModal(type) {
+            document.getElementById('modal-title').innerText = type;
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.getElementById('auth-password').value = "";
+            validatePasswordRequirements();
+        }
+
+        function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+
+        function validatePasswordRequirements() {
+            const password = document.getElementById('auth-password').value;
+            const btn = document.getElementById('submit-btn');
+            
+            const hasLength = password.length >= 8;
+            const hasSpecial = /[\!\@\#\$\%\^\&\*\(\)\_\+\-\=\[\]\{\}\;\:\'\"\,\.\<\>\/\?\\\|]/.test(password);
+
+            updateIndicatorRule('req-length', hasLength, "Minimum 8 characters");
+            updateIndicatorRule('req-special', hasSpecial, "At least 1 special character (@, #, $, !, etc.)");
+
+            if (hasLength && hasSpecial) {
+                btn.disabled = false;
+                btn.className = "w-full bg-white text-black font-bold py-2 rounded-full text-xs md:text-sm hover:bg-slate-200 cursor-pointer transition";
+            } else {
+                btn.disabled = true;
+                btn.className = "w-full bg-zinc-600 text-zinc-400 font-bold py-2 rounded-full text-xs md:text-sm cursor-not-allowed transition";
+            }
+        }
+
+        function updateIndicatorRule(elementId, isPassed, text) {
+            const el = document.getElementById(elementId);
+            el.innerText = (isPassed ? "✅ " : "❌ ") + text;
+            el.className = isPassed ? "text-green-400 font-medium flex items-center gap-1" : "text-red-400 flex items-center gap-1";
+        }
+
+        function handleAuthSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById('auth-email').value;
+            localStorage.setItem('currentUser', email);
+            closeAuthModal();
+            showHomePage(email);
+        }
+
+        function showHomePage(email) {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('main-footer').classList.add('hidden');
+            document.getElementById('home-page').classList.remove('hidden');
+            
+            const username = email.split('@')[0];
+            document.getElementById('user-display').innerText = username;
+            document.getElementById('avatar-icon').innerText = username[0].toUpperCase();
+            document.getElementById('creator-avatar').innerText = username[0].toUpperCase();
+        }
+
+        function getTimelineData() {
+            const stored = localStorage.getItem('timeline_posts');
+            return stored ? JSON.parse(stored) : [
+                { user: "X Developer", handle: "xdev", text: "Welcome to the fully responsive layout design! Resize your browser tab viewports to check how grid components collapse cleanly." }
+            ];
+        }
+
+        function renderTimelineFeed() {
+            const feed = document.getElementById('timeline-posts-feed');
+            const data = getTimelineData();
+            
+            feed.innerHTML = data.map(post => `
+                <div class="p-3 md:p-4 flex gap-3 hover:bg-zinc-950/40 transition">
+                    <div class="w-8 h-8 md:w-10 md:h-10 bg-zinc-700 rounded-full flex items-center justify-center font-bold text-white text-xs md:text-sm">
+                        ${post.user[0].toUpperCase()}
+                    </div>
+                    <div class="flex-grow">
+                        <p class="text-xs md:text-sm text-zinc-500"><span class="font-bold text-white text-sm md:text-base">${post.user}</span> @${post.handle}</p>
+                        <p class="text-zinc-200 mt-1 text-xs md:text-sm leading-relaxed">${post.text}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function submitNewCustomPost() {
+            const input = document.getElementById('post-text-input');
+            const txt = input.value.trim();
+            const currentSessionUser = localStorage.getItem('currentUser') || "guest@x.com";
+            
+            if (!txt) return;
+
+            const activeUsername = currentSessionUser.split('@')[0];
+            const dataset = getTimelineData();
+            
+            dataset.unshift({ user: activeUsername, handle: activeUsername.toLowerCase(), text: txt });
+            localStorage.setItem('timeline_posts', JSON.stringify(dataset));
+            renderTimelineFeed();
+            input.value = "";
+        }
+
+        function focusPostInput() { document.getElementById('post-text-input').focus(); }
+        function logout() { localStorage.removeItem('currentUser'); location.reload(); }
+    </script>
+</body>
+</html>
